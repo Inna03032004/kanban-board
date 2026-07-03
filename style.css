@@ -1,0 +1,162 @@
+/* Общие стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Шапка */
+.board-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.board-header h1 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.add-task-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#task-input {
+    padding: 12px 20px;
+    width: 350px;
+    max-width: 100%;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+#add-task-btn {
+    padding: 12px 25px;
+    background: #00b894;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    font-weight: bold;
+}
+
+#add-task-btn:hover {
+    background: #00a381;
+    transform: scale(1.05);
+}
+
+/* Доска */
+.board {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Колонки */
+.column {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 280px;
+    flex: 1;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.column h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2d3436;
+    font-size: 1.3rem;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #dfe6e9;
+}
+
+/* Список задач */
+.task-list {
+    min-height: 100px;
+    padding: 5px;
+}
+
+/* Отдельная задача */
+.task {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: grab;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 4px solid #667eea;
+}
+
+.task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.task.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+.task-text {
+    word-break: break-word;
+    flex: 1;
+    margin-right: 10px;
+}
+
+/* Кнопка удаления */
+.delete-btn {
+    background: none;
+    border: none;
+    color: #e17055;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.delete-btn:hover {
+    background: #fde8e8;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .board {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .column {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .board-header h1 {
+        font-size: 2rem;
+    }
+}

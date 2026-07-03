@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Канбан-доска</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="board-header">
+        <h1>📋 Канбан-доска</h1>
+        <div class="add-task-form">
+            <input type="text" id="task-input" placeholder="Введите название задачи..." />
+            <button id="add-task-btn">➕ Добавить</button>
+        </div>
+    </header>
+
+    <main class="board">
+        <div class="column" data-column="todo">
+            <h2>🔴 Нужно сделать</h2>
+            <div class="task-list" id="todo-list"></div>
+        </div>
+        <div class="column" data-column="in-progress">
+            <h2>🟡 В работе</h2>
+            <div class="task-list" id="inprogress-list"></div>
+        </div>
+        <div class="column" data-column="done">
+            <h2>🟢 Готово</h2>
+            <div class="task-list" id="done-list"></div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
